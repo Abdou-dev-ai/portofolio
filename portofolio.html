@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Portfolio d'Abdou Camara — Technicien IT & Développeur web basé à Dakar, Sénégal."/>
+  <title>Abdou Camara · Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── TOKENS ─────────────────────────────────── */
+    :root {
+      --bg:       #08111E;
+      --surface:  #0F1E30;
+      --surface2: #162740;
+      --accent:   #1BE7C4;
+      --accent2:  #1A6EFF;
+      --glow:     rgba(27,231,196,0.15);
+      --text:     #E8F1FA;
+      --muted:    #6B85A0;
+      --border:   rgba(27,231,196,0.14);
+      --radius:   12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID BG ────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(27,231,196,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27,231,196,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* ── NAV ────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 3rem;
+      background: rgba(8,17,30,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800; font-size: 1.05rem;
+      color: var(--accent); letter-spacing: 0.05em;
+    }
+    .nav-logo span { color: var(--text); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      padding: 0.45rem 1.1rem;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      color: var(--accent) !important;
+    }
+    .nav-cta:hover { background: var(--glow); }
+
+    /* ── HERO ───────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 9rem 3rem 5rem;
+      max-width: 1000px; margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.78rem; color: var(--accent);
+      margin-bottom: 1.6rem;
+      width: fit-content;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--accent); border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 800; line-height: 1.08;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 .hl {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .typed-line {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-weight: 600; color: var(--muted);
+      margin-bottom: 1.8rem;
+    }
+    .typed-text { color: var(--accent); }
+    .cursor {
+      display: inline-block; width: 2px; height: 1.1em;
+      background: var(--accent); border-radius: 1px;
+      animation: blink 0.85s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-desc {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 540px; margin-bottom: 2.4rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.75rem 1.7rem;
+      border-radius: 8px;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.88rem; font-weight: 600;
+      text-decoration: none; transition: all 0.2s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 0 20px rgba(27,231,196,0.25);
+    }
+    .btn-primary:hover { box-shadow: 0 0 30px rgba(27,231,196,0.45); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-val {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.9rem; font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+
+    /* ── SECTIONS ───────────────────────────────── */
+    .section-wrap {
+      max-width: 960px; margin: 0 auto;
+      padding: 5.5rem 3rem;
+      position: relative; z-index: 1;
+    }
+    .section-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .section-heading {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+      font-weight: 800; margin-bottom: 0.6rem;
+    }
+    .section-sub {
+      color: var(--muted); font-size: 0.95rem;
+      max-width: 480px; margin-bottom: 3rem;
+    }
+
+    /* ── PROJECTS ───────────────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.3rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(27,231,196,0.35);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+    .project-card:hover::after { opacity: 1; }
+
+    .proj-icon {
+      width: 50px; height: 50px;
+      background: var(--glow);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.3rem;
+    }
+    .proj-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.05rem; font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+    .proj-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+    .proj-tag {
+      font-size: 0.7rem; padding: 0.22rem 0.6rem;
+      border-radius: 4px;
+      background: rgba(26,110,255,0.12);
+      color: #6AAEFF;
+      font-weight: 500; letter-spacing: 0.03em;
+    }
+
+    /* ── SKILLS ─────────────────────────────────── */
+    .skills-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+    }
+    .skill-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      display: flex; align-items: center; gap: 0.7rem;
+      font-size: 0.85rem;
+      transition: border-color 0.2s;
+    }
+    .skill-chip:hover { border-color: var(--accent); }
+    .skill-dot {
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%; flex-shrink: 0;
+    }
+
+    /* ── ABOUT ──────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem; align-items: start;
+    }
+    .about-text { color: var(--muted); font-size: 0.95rem; line-height: 1.8; }
+    .about-text p + p { margin-top: 1rem; }
+    .about-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      display: flex; flex-direction: column; gap: 1.1rem;
+    }
+    .info-row {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      font-size: 0.875rem;
+    }
+    .info-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .info-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .info-value { color: var(--text); font-weight: 500; }
+    .info-value a { color: var(--accent); text-decoration: none; }
+    .info-value a:hover { text-decoration: underline; }
+
+    /* ── CONTACT ────────────────────────────────── */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.8rem;
+      text-align: center;
+      max-width: 560px; margin: 0 auto;
+    }
+    .contact-card h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.5rem; font-weight: 800;
+      margin-bottom: 0.7rem;
+    }
+    .contact-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.8rem; }
+    .contact-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer span { color: var(--accent); }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 720px) {
+      nav { padding: 0.9rem 1.2rem; }
+      .nav-links { gap: 1rem; }
+      .hero, .section-wrap { padding-left: 1.2rem; padding-right: 1.2rem; }
+      .hero { padding-top: 7rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .nav-links .hide-sm { display: none; }
+    }
+
+    /* ── SCROLL REVEAL ──────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AC<span>.</span></div>
+  <ul class="nav-links">
+    <li class="hide-sm"><a href="#projets">Projets</a></li>
+    <li class="hide-sm"><a href="#competences">Compétences</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Disponible pour des projets
+  </div>
+
+  <h1>Abdou Camara<br/><span class="hl">Solutions numériques</span><br/>pour l'Afrique.</h1>
+
+  <div class="typed-line">
+    › <span class="typed-text" id="typed"></span><span class="cursor"></span>
+  </div>
+
+  <p class="hero-desc">
+    Technicien IT & développeur web basé à Dakar, Sénégal. Je conçois et déploie des solutions numériques adaptées aux besoins locaux — des bibliothèques numériques aux plateformes d'identité.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+    <a href="mailto:camaraabdou087@gmail.com" class="btn btn-outline">✉ M'écrire</a>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="stat-val">3</div>
+      <div class="stat-label">Projets réalisés</div>
+    </div>
+    <div>
+      <div class="stat-val">DK</div>
+      <div class="stat-label">Dakar, Sénégal</div>
+    </div>
+    <div>
+      <div class="stat-val">100%</div>
+      <div class="stat-label">Projets livrés</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJETS -->
+<div class="section-wrap" id="projets">
+  <p class="section-eyebrow">Réalisations</p>
+  <h2 class="section-heading">Mes projets</h2>
+  <p class="section-sub">Des solutions concrètes développées pour répondre à des besoins réels.</p>
+
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="proj-icon">📚</div>
+      <h3 class="proj-title">Numérisation de bibliothèque</h3>
+      <p class="proj-desc">
+        Conception d'un système complet de gestion numérique d'une bibliothèque : catalogage électronique des ouvrages, indexation par catégorie, et accès en ligne aux ressources documentaires pour les lecteurs et le personnel.
+      </p>
+      <div class="proj-tags">
+        <span class="proj-tag">Gestion documentaire</span>
+        <span class="proj-tag">Base de données</span>
+        <span class="proj-tag">Interface web</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-icon">🌐</div>
+      <h3 class="proj-title">Création de sites vitrines</h3>
+      <p class="proj-desc">
+        Développement de sites web vitrines pour des entreprises et organisations : design moderne, responsive, optimisé pour le référencement, et adapté aux besoins spécifiques de chaque client.
+      </p>
+      <div class="proj-tags">
+        <span class="proj-tag">HTML / CSS</span>
+        <span class="proj-tag">Design responsive</span>
+        <span class="proj-tag">SEO</span>
+        <span class="proj-tag">UX/UI</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-icon">🔍</div>
+      <h3 class="proj-title">Plateforme de recherche d'identité</h3>
+      <p class="proj-desc">
+        Développement d'une plateforme sécurisée permettant la recherche et la vérification d'identités civiles. Interface intuitive, gestion des données personnelles et système de recherche avancé.
+      </p>
+      <div class="proj-tags">
+        <span class="proj-tag">Sécurité des données</span>
+        <span class="proj-tag">Recherche avancée</span>
+        <span class="proj-tag">Base de données</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- COMPÉTENCES -->
+<div class="section-wrap" id="competences">
+  <p class="section-eyebrow">Expertise</p>
+  <h2 class="section-heading">Compétences techniques</h2>
+  <p class="section-sub">Des compétences alliant administration système et développement web.</p>
+
+  <div class="skills-wrap">
+    <div class="skill-chip reveal"><span class="skill-dot"></span>Développement web</div>
+    <div class="skill-chip reveal"><span class="skill-dot"></span>HTML / CSS / JS</div>
+    <div class="skill-chip reveal"><span class="skill-dot"></span>Administration système</div>
+    <div class="skill-chip reveal"><span class="skill-dot"></span>Windows Server / AD</div>
+    <div class="skill-chip reveal"><span class="skill-dot"></span>Linux / Apache2</div>
+    <div class="skill-chip reveal"><span class="skill-dot"></span>DNS / DHCP</div>
+    <div class="skill-chip reveal"><span class="skill-dot"></span>Bases de données</div>
+    <div class="skill-chip reveal"><span class="skill-dot"></span>Active Directory / GPO</div>
+    <div class="skill-chip reveal"><span class="skill-dot"></span>Réseaux informatiques</div>
+    <div class="skill-chip reveal"><span class="skill-dot"></span>Gestion de projets IT</div>
+  </div>
+</div>
+
+<!-- À PROPOS -->
+<div class="section-wrap" id="apropos">
+  <p class="section-eyebrow">À propos</p>
+  <h2 class="section-heading">Qui suis-je ?</h2>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        Je suis Abdou Camara, technicien IT et développeur web basé à Dakar, Sénégal. Passionné par les technologies de l'information, je m'investis dans la transformation numérique en Afrique de l'Ouest.
+      </p>
+      <p>
+        Mon parcours couvre à la fois l'administration des systèmes et réseaux (Windows Server, Active Directory, Linux) et le développement de solutions web sur mesure, des sites vitrines aux plateformes métier.
+      </p>
+      <p>
+        Je crois fermement que la technologie doit servir des besoins concrets. Chaque projet est pour moi une occasion de créer quelque chose d'utile, de fiable et d'adapté au contexte local.
+      </p>
+    </div>
+
+    <div class="about-info-card reveal">
+      <div class="info-row">
+        <span class="info-icon">📧</span>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-value"><a href="mailto:camaraabdou087@gmail.com">camaraabdou087@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">📱</span>
+        <div>
+          <div class="info-label">Téléphone / WhatsApp</div>
+          <div class="info-value"><a href="tel:+221768258408">+221 76 825 84 08</a></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">📍</span>
+        <div>
+          <div class="info-label">Localisation</div>
+          <div class="info-value">Dakar, Sénégal</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">💼</span>
+        <div>
+          <div class="info-label">Disponibilité</div>
+          <div class="info-value">Missions freelance & projets</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🌍</span>
+        <div>
+          <div class="info-label">Langues</div>
+          <div class="info-value">Français · Wolof</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section-wrap" id="contact">
+  <div class="contact-card reveal">
+    <h3>Parlons de votre projet</h3>
+    <p>Vous avez un projet numérique ? Un site à créer, un système à mettre en place ? Contactez-moi, je vous réponds rapidement.</p>
+    <div class="contact-actions">
+      <a href="mailto:camaraabdou087@gmail.com" class="btn btn-primary">✉ Envoyer un email</a>
+      <a href="https://wa.me/221768258408" target="_blank" class="btn btn-outline">💬 WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Abdou Camara</span> · Dakar, Sénégal · Fait avec passion 🇸🇳</p>
+</footer>
+
+<script>
+  /* ── TYPED EFFECT ── */
+  const roles = ["Technicien IT", "Développeur web", "Admin systèmes & réseaux", "Passionné de numérique"];
+  let ri = 0, ci = 0, del = false;
+  const el = document.getElementById('typed');
+  function tick() {
+    const w = roles[ri];
+    el.textContent = del ? w.slice(0, --ci) : w.slice(0, ++ci);
+    if (!del && ci === w.length) { del = true; setTimeout(tick, 1800); return; }
+    if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; }
+    setTimeout(tick, del ? 48 : 82);
+  }
+  tick();
+
+  /* ── SCROLL REVEAL ── */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
